@@ -78,7 +78,6 @@ public class LRUCache<K, V> {
         } else {
             // if cache is full remove the oldest
             if (cache.size() >= capacity) {
-
                 Node<K, V> lru = removeTail();
                 cache.remove(lru.key);
             }
