@@ -2,7 +2,6 @@ package com.algocoding;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Objects;
 
 /**
  * An LRU (Least Recently Used) Cache with fixed capacity.
@@ -79,16 +78,6 @@ public class LRUCache<K, V> {
         } else {
             // if cache is full remove the oldest
             if (cache.size() >= capacity) {
-
-            // This part can be removed. It's just for printing the map when it's full//////////////////////
-                Node<K, V> currentNode = head.next;
-                while(currentNode != tail) {
-                    System.out.printf("%s ", currentNode.key);
-                    currentNode = currentNode.next;
-
-                }
-                System.out.println();
-            ////////////////////////////////////////////////////////////////////
 
                 Node<K, V> lru = removeTail();
                 cache.remove(lru.key);
